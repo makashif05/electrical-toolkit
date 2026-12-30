@@ -1,5 +1,5 @@
-import { Stack } from "expo-router";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { router, Stack } from "expo-router";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const solvers = [
@@ -30,12 +30,15 @@ function Column({ title, tools }: { title: string; tools: string[] }) {
   return (
     <View style={styles.column}>
       <Text style={styles.heading}>{title}</Text>
-      {tools.map((name) => (
-        <View key={name} style={styles.card}>
-          <Text style={styles.name}>{name}</Text>
-          <Text style={styles.status}>Unavailable: not built yet</Text>
-        </View>
-      ))}
+      {tools.map((name) => {
+        const ready = name.startsWith("Power (");
+        return (
+          <Pressable key={name} style={styles.card} disabled={!ready} onPress={() => router.push("/power")}>
+            <Text style={styles.name}>{name}</Text>
+            <Text style={styles.status}>{ready ? "Tap to open" : "Unavailable: not built yet"}</Text>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }
