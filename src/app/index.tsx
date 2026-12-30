@@ -31,11 +31,11 @@ function Column({ title, tools }: { title: string; tools: string[] }) {
     <View style={styles.column}>
       <Text style={styles.heading}>{title}</Text>
       {tools.map((name) => {
-        const ready = name.startsWith("Power (");
+        const page = name === "Voltage drop" ? "/voltage-drop" : name.startsWith("Power (") ? "/power" : null;
         return (
-          <Pressable key={name} style={styles.card} disabled={!ready} onPress={() => router.push("/power")}>
+          <Pressable key={name} style={styles.card} disabled={!page} onPress={() => page && router.push(page)}>
             <Text style={styles.name}>{name}</Text>
-            <Text style={styles.status}>{ready ? "Tap to open" : "Unavailable: not built yet"}</Text>
+            <Text style={styles.status}>{page ? "Tap to open" : "Unavailable: not built yet"}</Text>
           </Pressable>
         );
       })}
